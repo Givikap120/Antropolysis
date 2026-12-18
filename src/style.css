@@ -100,9 +100,16 @@ main {
 }
 
 h1 {
-  font-size: clamp(32px, 3.2vw, 44px);
-  letter-spacing: -1.4px;
-  line-height: 1.12
+  flex: 1;
+  min-width: 0;
+  container-type: inline-size;
+  white-space: nowrap;
+}
+
+h1 span {
+  font-size: min(44px, 10cqw);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
 }
 
 h2 {
@@ -342,10 +349,6 @@ footer {
 @media (max-width: 880px) {
   main {
     gap: 4%
-  }
-
-  section>.heading {
-    flex-wrap: wrap
   }
 }
 

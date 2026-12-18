@@ -87,7 +87,7 @@ function App() {
     <main>
       <section>
         <div className="heading">
-          <h1>{t.title}</h1>
+          <h1><span>{t.title}</span></h1>
           <div className="units" role="group" aria-label={t.units}>
             <button aria-pressed={!imperial} onClick={() => setImperial(false)}>{t.metric}</button>
             <button aria-pressed={imperial} onClick={() => setImperial(true)}>in / lb</button>
