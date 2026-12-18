@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ChevronDown, Plus, Search, X, RefreshCw, Check } from 'lucide-react'
-import { analyze, getScoreCategory, type Measurements } from './analysis'
+import { analyze, getScoreCategory, type Analysis, type Measurements } from './analysis'
 import { languages, texts, type Language } from './translations'
 import './style.css'
 
@@ -36,7 +36,9 @@ function App() {
   const [imperial, setImperial] = useState(false)
   const [fields, setFields] = useState(Object.keys(example))
   const [values, setValues] = useState(example)
-  const [result, setResult] = useState(() => analyze(example))
+  const [result, setResult] = useState<Analysis | null>(null)
+  const [failed, setFailed] = useState(false)
+  const hasValues = Object.keys(values).length > 0
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
   const [draft, setDraft] = useState({ id: '', text: '' })
@@ -48,9 +50,30 @@ function App() {
     return normalize([...labels, aliases].join(' ')).includes(normalize(query.trim()))
   }).sort((a, b) => Number(fields.includes(a)) - Number(fields.includes(b)))
 
+  useEffect(() => {
+    if (!hasValues) return
+
+    const controller = new AbortController()
+    const { signal } = controller
+    const timer = setTimeout(async () => {
+      try {
+        const data = await analyze(values, signal)
+        if (!signal.aborted) setResult(data)
+      } catch {
+        if (!signal.aborted) setFailed(true)
+      }
+    }, 250)
+
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+    }
+  }, [values, hasValues])
+
   function update(next: Measurements) {
+    setFailed(false)
+    setResult(null)
     setValues(next)
-    setResult(analyze(next))
   }
 
   function selectField(id: string) {
@@ -154,7 +177,7 @@ function App() {
         <div className="prediction">
           <div className="heading">
             <h2>{t.score}</h2>
-            <button disabled={!result} aria-label={t.refresh} title={t.refresh} onClick={() => update(values)}>
+            <button disabled={!hasValues} aria-label={t.refresh} title={t.refresh} onClick={() => update({ ...values })}>
               <RefreshCw size={17}/>
             </button>
           </div>
@@ -165,7 +188,7 @@ function App() {
             </div>
             <div className="scale"><i style={{left: result.score * 100 + '%'}}/></div>
             <div className="labels"><span>0 · {t.female}</span><span>0.5</span><span>{t.male} · 1</span></div>
-          </> : <p>{t.empty}</p>}
+          </> : <p role="status">{!hasValues ? t.empty : failed ? t.error : t.loading}</p>}
         </div>
         {result && <div className="shares">
           <div className="heading"><h2>{t.impact}</h2><b>100%</b></div>

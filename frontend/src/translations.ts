@@ -3,6 +3,7 @@ export type Language = keyof typeof languages
 
 export const texts = {
   en: {
+    loading: 'Analyzing…', error: 'Could not get a result. Check the API and try again.',
     title: 'Body measurements', language: 'Language', units: 'Units',
     metric: 'cm / kg', cm: 'cm', kg: 'kg', clear: 'Clear all', example: 'Load example',
     search: 'Search and add a measurement', missing: 'No matches', remove: 'Remove',
@@ -21,6 +22,7 @@ export const texts = {
     ],
   },
   uk: {
+    loading: 'Аналізуємо…', error: 'Не вдалося отримати результат. Перевір підключення до API й повтори спробу.',
     title: 'Виміри тіла', language: 'Мова', units: 'Одиниці вимірювання',
     metric: 'см / кг', cm: 'см', kg: 'кг', clear: 'Очистити', example: 'Заповнити приклад',
     search: 'Знайти й додати вимір', missing: 'Нічого не знайдено', remove: 'Видалити',
@@ -39,6 +41,7 @@ export const texts = {
     ],
   },
   pl: {
+    loading: 'Trwa analiza…', error: 'Nie udało się uzyskać wyniku. Sprawdź połączenie z API i spróbuj ponownie.',
     title: 'Wymiary ciała', language: 'Język', units: 'Jednostki',
     metric: 'cm / kg', cm: 'cm', kg: 'kg', clear: 'Wyczyść', example: 'Wczytaj przykład',
     search: 'Wyszukaj i dodaj pomiar', missing: 'Brak wyników', remove: 'Usuń',
