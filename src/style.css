@@ -1,0 +1,91 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #faf8f3;
+  color: #302531;
+  font: 16px/1.45 "Segoe UI", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+header, main { width: min(1060px, 90%); margin: auto }
+header, .heading, .labels, .options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header { height: 92px; border-bottom: 1px solid #dcd7d0 }
+strong, h1, h2, output { font-family: Georgia, "Times New Roman", serif; font-weight: normal; margin: 0 }
+strong { font-size: 34px; letter-spacing: -1.6px; font-weight: bold }
+.language { position: relative; display: flex; align-items: center; gap: 8px; font-size: 15px }
+select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px }
+button, input { color: inherit; border: 0; background: none; font: inherit; padding: 0 }
+button { cursor: pointer; display: grid; place-items: center }
+button:hover { color: #963d44 }
+button:focus-visible, .language:focus-within, .search:focus-within, .input:focus-within { outline: 2px solid #b45956; outline-offset: 2px }
+main { display: grid; grid-template-columns: 1.07fr 1fr; gap: 8%; padding: 48px 0 64px; align-items: start }
+h1 { font-size: clamp(32px, 3.2vw, 44px); letter-spacing: -1.4px; line-height: 1.12 }
+h2 { font-size: 26px; letter-spacing: -.6px }
+.units { display: flex; border-radius: 8px; padding: 3px; background: #ede9e2; flex-shrink: 0 }
+.units button { font-size: 14px; padding: 7px 12px; color: #645c61; border-radius: 6px }
+.units [aria-pressed=true] { color: white; background: #463348 }
+.search, .input { display: flex; align-items: center; background: white; border: 1px solid #ded9d3; border-radius: 9px }
+.search { position: relative; gap: 12px; margin: 28px 0 10px; padding: 0 16px; height: 52px; color: #796d76 }
+input { outline: none; width: 100%; min-width: 0; color: #302531 }
+input::placeholder { color: #7a7175 }
+.options {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 1;
+  background: white;
+  padding: 6px;
+  max-height: 272px;
+  overflow: auto;
+  border: 1px solid #e8dfd9;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px #46334816;
+}
+.options button { width: 100%; padding: 11px 12px; color: #463348; border-radius: 5px }
+.options button:hover { background: #f7ede6 }
+.options p { margin: 10px }
+.row { display: grid; grid-template-columns: 1fr 132px 29px; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid #e3ded7 }
+.row button { color: #92858b; height: 36px }
+.row button:hover { color: #973b44 }
+.input { padding: 9px 13px; gap: 12px }
+.input span { color: #756c72; font-size: 14px }
+.input input { font-weight: 500; text-align: right }
+small { grid-column: 1/-1; color: #a13e37 }
+.clear { color: #78505b; font-size: 15px; margin-top: 21px; text-decoration: underline; text-underline-offset: 4px }
+aside { border-radius: 20px; background: #fff; box-shadow: 0 4px 20px #56334008, 0 0 0 1px #e9e3da }
+.prediction { background: #402d42; color: #fff7ec; border-radius: 20px 20px 0 0; padding: 23px 32px 26px }
+.prediction button { width: 36px; height: 36px; border: 1px solid #ffffff55; border-radius: 50% }
+.prediction button:hover { background: #ffffff19; color: white }
+output { display: block; font-size: 64px; line-height: 1.1; letter-spacing: -2px; margin: 8px 0 22px }
+.scale { height: 9px; background: linear-gradient(90deg, #ffa7e3, #60a5ff); border-radius: 10px; position: relative }
+i { position: absolute; width: 5px; height: 23px; border-radius: 5px; background: white; top: -7px; transform: translateX(-50%); box-shadow: 0 0 0 2px #402d42 }
+.labels { position: relative; margin-top: 14px; font-size: 14px }
+.labels span:nth-child(2) { position: absolute; left: 50%; transform: translateX(-50%); opacity: .7 }
+.shares { padding: 24px 32px }
+.shares > .heading b { color: #766b72; font-size: 14px }
+.share { margin-top: 15px; font-size: 15px }
+b { font-weight: 600 }
+.track { background: #f1eeeb; margin-top: 6px; border-radius: 5px }
+.track div { height: 6px; border-radius: inherit; background: #93678c }
+.share:nth-child(2) .track div { background: #d97755 }
+footer { margin-top: 23px; font-size: 13px; color: #73676b }
+@media (max-width: 880px) {
+  main { gap: 4% }
+  section > .heading { flex-wrap: wrap }
+}
+@media (max-width: 740px) {
+  header { height: 72px }
+  strong { font-size: 27px }
+  main { display: flex; flex-direction: column; align-items: stretch; gap: 32px; padding: 30px 0 }
+  .row { grid-template-columns: 1fr 105px 24px; gap: 9px; padding: 12px 0; font-size: 15px }
+  .input input { font-size: 16px }
+  .units button { padding: 6px 9px }
+  .prediction, .shares { padding: 20px }
+  .search { margin-top: 20px }
+  h2 { font-size: 23px }
+}

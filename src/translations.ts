@@ -1,0 +1,32 @@
+export const languages = { uk: 'Українська', en: 'English', pl: 'Polski' }
+export type Language = keyof typeof languages
+
+export const texts = {
+  uk: {
+    title: 'Виміри тіла', language: 'Мова', units: 'Одиниці вимірювання',
+    metric: 'см / кг', cm: 'см', kg: 'кг', clear: 'Очистити', example: 'Заповнити приклад',
+    search: 'Знайти й додати вимір', missing: 'Нічого не знайдено', remove: 'Видалити',
+    score: 'Прогноз', female: 'Жіноча', male: 'Чоловіча', impact: 'Внесок вимірів',
+    random: 'Значення прогнозу та внесків випадкові.', empty: 'Введи хоча б один вимір, щоб побачити результат.',
+    invalid: 'Введи число більше нуля', refresh: 'Оновити прогноз',
+    names: ['Зріст', 'Маса тіла', 'Ширина плечей', 'Обхват талії', 'Обхват стегон', 'Обхват зап’ястка', 'Обхват шиї', 'Обхват грудей', 'Довжина стопи', 'Довжина плеча', 'Обхват стегна', 'Обхват гомілки']
+  },
+  en: {
+    title: 'Body measurements', language: 'Language', units: 'Units',
+    metric: 'cm / kg', cm: 'cm', kg: 'kg', clear: 'Clear all', example: 'Load example',
+    search: 'Search and add a measurement', missing: 'No matches', remove: 'Remove',
+    score: 'Prediction', female: 'Female', male: 'Male', impact: 'Feature contributions',
+    random: 'The score and contributions are randomly generated.', empty: 'Enter a measurement to see the result.',
+    invalid: 'Enter a number above zero', refresh: 'Refresh prediction',
+    names: ['Height', 'Weight', 'Shoulder breadth', 'Waist circumference', 'Hip circumference', 'Wrist circumference', 'Neck circumference', 'Chest circumference', 'Foot length', 'Upper arm length', 'Thigh circumference', 'Calf circumference']
+  },
+  pl: {
+    title: 'Wymiary ciała', language: 'Język', units: 'Jednostki',
+    metric: 'cm / kg', cm: 'cm', kg: 'kg', clear: 'Wyczyść', example: 'Wczytaj przykład',
+    search: 'Wyszukaj i dodaj pomiar', missing: 'Brak wyników', remove: 'Usuń',
+    score: 'Prognoza', female: 'Kobieta', male: 'Mężczyzna', impact: 'Udział pomiarów',
+    random: 'Wynik i udziały pomiarów są losowe.', empty: 'Wprowadź pomiar, aby zobaczyć wynik.',
+    invalid: 'Wpisz liczbę większą od zera', refresh: 'Odśwież prognozę',
+    names: ['Wzrost', 'Masa ciała', 'Szerokość barków', 'Obwód talii', 'Obwód bioder', 'Obwód nadgarstka', 'Obwód szyi', 'Obwód klatki piersiowej', 'Długość stopy', 'Długość ramienia', 'Obwód uda', 'Obwód łydki']
+  }
+}
