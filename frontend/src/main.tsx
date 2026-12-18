@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ChevronDown, Plus, Search, X, RefreshCw, Check } from 'lucide-react'
 import { analyze, getScoreCategory, type Analysis, type Measurements } from './analysis'
@@ -36,6 +36,7 @@ function App() {
   const [imperial, setImperial] = useState(false)
   const [fields, setFields] = useState(Object.keys(example))
   const [values, setValues] = useState(example)
+  const activeRequest = useRef<AbortController | null>(null)
   const [result, setResult] = useState<Analysis | null>(null)
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle')
   const hasValues = Object.keys(values).length > 0
@@ -52,16 +53,20 @@ function App() {
 
   useEffect(() => {
     const controller = new AbortController()
+    activeRequest.current = controller
     const { signal } = controller
     let loadingTimer: number | undefined
 
     const requestTimer = window.setTimeout(async () => {
+      if (signal.aborted) return
       if (!hasValues) {
         setResult(null)
         return
       }
 
-      loadingTimer = window.setTimeout(() => setStatus('loading'), 250)
+      loadingTimer = window.setTimeout(() => {
+        if (!signal.aborted) setStatus('loading')
+      }, 250)
 
       try {
         const data = await analyze(values, signal)
@@ -83,6 +88,8 @@ function App() {
   }, [values, hasValues])
 
   function update(next: Measurements) {
+    // Invalidate the previous response immediately, before the next effect runs.
+    activeRequest.current?.abort()
     setStatus('idle')
     setValues(next)
   }
