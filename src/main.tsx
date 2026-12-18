@@ -12,8 +12,22 @@ function normalize(text: string) {
   return text.toLowerCase().replace(/['’ʼ]/g, '').replace(/ł/g, 'l').normalize('NFD').replace(/\p{M}/gu, '')
 }
 
+function getBrowserLanguage(): Language {
+  for (const locale of navigator.languages) {
+    const lang = locale.split('-')[0].toLowerCase()
+
+    if (lang in languages)
+      return lang as Language
+  }
+
+  return 'en'
+}
+
+const initialLanguage = getBrowserLanguage()
+document.documentElement.lang = initialLanguage
+
 function App() {
-  const [language, setLanguage] = useState<Language>('uk')
+  const [language, setLanguage] = useState<Language>(initialLanguage)
   const [imperial, setImperial] = useState(false)
   const [fields, setFields] = useState(Object.keys(example))
   const [values, setValues] = useState(example)
