@@ -12,7 +12,12 @@ function normalize(text: string) {
   return text.toLowerCase().replace(/['’ʼ]/g, '').replace(/ł/g, 'l').normalize('NFD').replace(/\p{M}/gu, '')
 }
 
-function getBrowserLanguage(): Language {
+function getInitialLanguage(): Language {
+  const savedLanguage = localStorage.getItem('language')
+
+  if (savedLanguage && Object.hasOwn(languages, savedLanguage))
+    return savedLanguage as Language
+
   for (const locale of navigator.languages) {
     const lang = locale.split('-')[0].toLowerCase()
 
@@ -23,7 +28,7 @@ function getBrowserLanguage(): Language {
   return 'en'
 }
 
-const initialLanguage = getBrowserLanguage()
+const initialLanguage = getInitialLanguage()
 document.documentElement.lang = initialLanguage
 
 function App() {
@@ -91,6 +96,7 @@ function App() {
         {languages[language]} <ChevronDown size={16}/>
         <select aria-label={t.language} value={language} onChange={event => {
           const lang = event.target.value as Language
+          localStorage.setItem('language', lang)
           document.documentElement.lang = lang
           setLanguage(lang)
         }}>
