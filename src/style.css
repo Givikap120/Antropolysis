@@ -267,12 +267,24 @@ aside {
   color: white
 }
 
+.score {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 8px 0 22px;
+}
+
 output {
-  display: block;
   font-size: 64px;
   line-height: 1.1;
   letter-spacing: -2px;
-  margin: 8px 0 22px
+}
+
+.score span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  line-height: 1.15;
+  opacity: 0.9;
 }
 
 .scale {

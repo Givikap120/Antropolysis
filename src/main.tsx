@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ChevronDown, Plus, Search, X, RefreshCw, Check } from 'lucide-react'
-import { analyze, type Measurements } from './analysis'
+import { analyze, getScoreCategory, type Measurements } from './analysis'
 import { languages, texts, type Language } from './translations'
 import './style.css'
 
@@ -139,7 +139,10 @@ function App() {
             </button>
           </div>
           {result ? <>
-            <output>{result.score.toFixed(2)}</output>
+            <div className="score">
+              <output>{result.score.toFixed(2)}</output>
+              <span>{t.categories[getScoreCategory(Number(result.score.toFixed(2)))]}</span>
+            </div>
             <div className="scale"><i style={{left: result.score * 100 + '%'}}/></div>
             <div className="labels"><span>0 · {t.female}</span><span>0.5</span><span>{t.male} · 1</span></div>
           </> : <p>{t.empty}</p>}
