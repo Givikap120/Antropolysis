@@ -37,7 +37,7 @@ function App() {
   const [fields, setFields] = useState(Object.keys(example))
   const [values, setValues] = useState(example)
   const [result, setResult] = useState<Analysis | null>(null)
-  const [failed, setFailed] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle')
   const hasValues = Object.keys(values).length > 0
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
@@ -51,28 +51,39 @@ function App() {
   }).sort((a, b) => Number(fields.includes(a)) - Number(fields.includes(b)))
 
   useEffect(() => {
-    if (!hasValues) return
-
     const controller = new AbortController()
     const { signal } = controller
-    const timer = setTimeout(async () => {
+    let loadingTimer: number | undefined
+
+    const requestTimer = window.setTimeout(async () => {
+      if (!hasValues) {
+        setResult(null)
+        return
+      }
+
+      loadingTimer = window.setTimeout(() => setStatus('loading'), 250)
+
       try {
         const data = await analyze(values, signal)
-        if (!signal.aborted) setResult(data)
+        if (signal.aborted) return
+        setResult(data)
+        setStatus('idle')
       } catch {
-        if (!signal.aborted) setFailed(true)
+        if (!signal.aborted) setStatus('error')
+      } finally {
+        clearTimeout(loadingTimer)
       }
     }, 250)
 
     return () => {
-      clearTimeout(timer)
+      clearTimeout(requestTimer)
+      clearTimeout(loadingTimer)
       controller.abort()
     }
   }, [values, hasValues])
 
   function update(next: Measurements) {
-    setFailed(false)
-    setResult(null)
+    setStatus('idle')
     setValues(next)
   }
 
@@ -168,6 +179,7 @@ function App() {
         </div>)}
         <button className="clear" onClick={() => {
           const next = fields.length ? {} : example
+          if (fields.length) setResult(null)
           setFields(Object.keys(next))
           setQuery('')
           update(next)
@@ -176,8 +188,8 @@ function App() {
       <aside>
         <div className="prediction">
           <div className="heading">
-            <h2>{t.score}</h2>
-            <button disabled={!hasValues} aria-label={t.refresh} title={t.refresh} onClick={() => update({ ...values })}>
+            <h2 role="status">{status === 'loading' ? t.loading : t.score}</h2>
+            <button disabled={!hasValues || status === 'loading'} aria-label={t.refresh} title={t.refresh} onClick={() => update({ ...values })}>
               <RefreshCw size={17}/>
             </button>
           </div>
@@ -188,7 +200,8 @@ function App() {
             </div>
             <div className="scale"><i style={{left: result.score * 100 + '%'}}/></div>
             <div className="labels"><span>0 · {t.female}</span><span>0.5</span><span>{t.male} · 1</span></div>
-          </> : <p role="status">{!hasValues ? t.empty : failed ? t.error : t.loading}</p>}
+          </> : <p>{hasValues ? '\u00a0' : t.empty}</p>}
+          {status === 'error' && <p role="alert">{t.error}</p>}
         </div>
         {result && <div className="shares">
           <div className="heading"><h2>{t.impact}</h2><b>100%</b></div>
@@ -196,7 +209,6 @@ function App() {
             <div className="heading"><span>{name(id)}</span><b>{(units / 10).toFixed(1)}%</b></div>
             <div className="track"><div style={{width: units / 10 + '%'}}/></div>
           </div>)}
-          <footer>{t.random}</footer>
         </div>}
       </aside>
     </main>
