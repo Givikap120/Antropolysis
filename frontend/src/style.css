@@ -188,6 +188,15 @@ input::placeholder {
   border-radius: 5px
 }
 
+.row label, .share .heading span, .options button {
+  overflow-wrap: anywhere;
+  text-align: left
+}
+
+.options button svg, .share .heading b {
+  flex-shrink: 0
+}
+
 .options button:hover {
   background: #f7ede6
 }
@@ -198,7 +207,7 @@ input::placeholder {
 
 .row {
   display: grid;
-  grid-template-columns: 1fr 132px 29px;
+  grid-template-columns: minmax(0, 1fr) 132px 29px;
   gap: 14px;
   align-items: center;
   padding: 16px 0;
@@ -382,7 +391,7 @@ footer {
   }
 
   .row {
-    grid-template-columns: 1fr 105px 24px;
+    grid-template-columns: minmax(0, 1fr) 105px 24px;
     gap: 9px;
     padding: 12px 0;
     font-size: 15px

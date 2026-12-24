@@ -3,14 +3,8 @@ import { createRoot } from 'react-dom/client'
 import { ChevronDown, Plus, Search, X, RefreshCw, Check } from 'lucide-react'
 import { analyze, getScoreCategory, type Analysis, type Measurements } from './analysis'
 import { languages, texts, type Language } from './translations'
+import { displayUnit, example, measurementName, searchMeasurements } from './measurements'
 import './style.css'
-
-const ids = ['height', 'weight', 'shoulders', 'waist', 'hips', 'wrist', 'neck', 'chest', 'foot', 'arm', 'thigh', 'calf']
-const example: Measurements = { height: 172, weight: 68, shoulders: 39, waist: 76, hips: 96 }
-
-function normalize(text: string) {
-  return text.toLowerCase().replace(/['’ʼ]/g, '').replace(/ł/g, 'l').normalize('NFD').replace(/\p{M}/gu, '')
-}
 
 function getInitialLanguage(): Language {
   const savedLanguage = localStorage.getItem('language')
@@ -44,12 +38,8 @@ function App() {
   const [open, setOpen] = useState(false)
   const [draft, setDraft] = useState({ id: '', text: '' })
   const t = texts[language]
-  const name = (id: string) => t.names[ids.indexOf(id)]
-  const matches = ids.filter(id => {
-    const aliases = id === 'weight' ? 'вага waga' : id === 'shoulders' ? 'shoulder width' : ''
-    const labels = Object.values(texts).map(text => text.names[ids.indexOf(id)])
-    return normalize([...labels, aliases].join(' ')).includes(normalize(query.trim()))
-  }).sort((a, b) => Number(fields.includes(a)) - Number(fields.includes(b)))
+  const name = (id: string) => measurementName(id, language)
+  const matches = open ? searchMeasurements(query, fields) : []
 
   useEffect(() => {
     const controller = new AbortController()
@@ -109,15 +99,16 @@ function App() {
   }
 
   // Keep the original metric values through repeated unit switches.
-  function factor(id: string) {
-    if (!imperial) return 1
-    return id === 'weight' ? 0.45359237 : 2.54
+  function unitLabel(id: string) {
+    const [unit] = displayUnit(id, imperial)
+    if (unit === 'cm' || unit === 'mm' || unit === 'kg') return t[unit]
+    return unit
   }
 
   function display(id: string) {
     if (draft.id === id) return draft.text
     if (!(id in values)) return ''
-    return (values[id] / factor(id)).toLocaleString(language, { maximumFractionDigits: 2, useGrouping: false })
+    return (values[id] / displayUnit(id, imperial)[1]).toLocaleString(language, { maximumFractionDigits: 2, useGrouping: false })
   }
 
   function edit(id: string, text: string) {
@@ -125,7 +116,7 @@ function App() {
     setDraft({ id, text })
     const next = { ...values }
     const number = Number(text.replace(',', '.'))
-    if (number > 0) next[id] = number * factor(id)
+    if (number > 0) next[id] = number * displayUnit(id, imperial)[1]
     else delete next[id]
     update(next)
   }
@@ -179,7 +170,7 @@ function App() {
             <input id={id} inputMode="decimal" value={display(id)} placeholder="–"
               onBlur={() => setDraft({ id: '', text: '' })}
               onChange={event => edit(id, event.target.value)}/>
-            <span>{id === 'weight' ? (imperial ? 'lb' : t.kg) : (imperial ? 'in' : t.cm)}</span>
+            <span>{unitLabel(id)}</span>
           </div>
           <button aria-label={t.remove + ' ' + name(id)} onClick={() => remove(id)}><X size={18}/></button>
           {draft.id === id && draft.text && !(id in values) && <small>{t.invalid}</small>}
